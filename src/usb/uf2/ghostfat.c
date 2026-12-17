@@ -32,6 +32,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "crc16.h"
 
 #include "bootloader_settings.h"
 #include "bootloader.h"
@@ -300,6 +301,34 @@ void uf2_init(void)
   strcat(infoUf2File, "HWID: ");
   strcat(infoUf2File, str);
   strcat(infoUf2File, "\r\n");
+
+  bool const valid_app = bootloader_app_is_valid();
+  utoa(valid_app, str, 10);
+
+  strcat(infoUf2File, "bootloader_app_is_valid: ");
+  strcat(infoUf2File, str);
+  strcat(infoUf2File, "\r\n");
+
+  bootloader_settings_t const * p_bootloader_settings;
+
+  bootloader_util_settings_get(&p_bootloader_settings);
+  utoa(p_bootloader_settings->bank_0_size, str, 10); // NOTE: i think bank size is only provided if written over serial
+
+  strcat(infoUf2File, "bank_0_size: ");
+  strcat(infoUf2File, str);
+  strcat(infoUf2File, "\r\n");
+
+  uint32_t const app_addr = DFU_BANK_0_REGION_START;
+
+  uint16_t image_crc = crc16_compute((uint8_t*) app_addr,
+                              p_bootloader_settings->bank_0_size,
+                              NULL);
+  utoa(image_crc, str, 10);
+
+  strcat(infoUf2File, "image_crc: ");
+  strcat(infoUf2File, str);
+  strcat(infoUf2File, "\r\n");
+  // TODO: add bootloop detection with hot path
 }
 
 /*------------------------------------------------------------------*/
