@@ -121,6 +121,8 @@ static inline bool is_sd_existed(void)
 #define START_PACKET                    0x03                                                            /**< Packet identifies for the Data Start Packet. */
 #define DATA_PACKET                     0x04                                                            /**< Packet identifies for a Data Packet. */
 #define STOP_DATA_PACKET                0x05                                                            /**< Packet identifies for the Data Stop Packet. */
+#define SVR_INFO_REQ_PACKET             0x80                                                            /**< Print infoUF2File to serial */
+#define SVR_BOOT_APP_PACKET             0x81                                                            /**< (Try) Boot to app */
 
 #define DFU_UPDATE_SD                   0x01                                                            /**< Bit field indicating update of SoftDevice is ongoing. */
 #define DFU_UPDATE_BL                   0x02                                                            /**< Bit field indicating update of bootloader is ongoing. */

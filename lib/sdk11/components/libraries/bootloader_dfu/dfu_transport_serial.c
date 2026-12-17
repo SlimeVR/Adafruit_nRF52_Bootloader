@@ -22,6 +22,8 @@
 #include "app_scheduler.h"
 #include "boards.h"
 
+#include "uf2/uf2.h"
+
 #define MAX_BUFFERS          4u                                                      /**< Maximum number of buffers that can be received queued without being consumed. */
 
 /**
@@ -238,6 +240,15 @@ static void process_dfu_packet(void * p_event_data, uint16_t event_size)
 
                         // Break the loop by returning.
                         return;
+
+                    case SVR_INFO_REQ_PACKET:
+                        retval = hci_transport_pkt_write((uint8_t*)infoUf2File, strlen(infoUf2File));
+                        APP_ERROR_CHECK(retval);
+                        break;
+
+                    case SVR_BOOT_APP_PACKET:
+                        (void)dfu_reset();
+                        break;
 
                     default:
                         // No implementation needed.
