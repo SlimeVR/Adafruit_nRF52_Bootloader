@@ -79,6 +79,8 @@ typedef struct {
     uint32_t magicEnd;
 } UF2_Block;
 
+extern char infoUf2File[];
+
 void uf2_init(void);
 
 #endif
