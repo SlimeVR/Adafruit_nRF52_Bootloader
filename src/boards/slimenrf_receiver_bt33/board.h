@@ -25,8 +25,6 @@
 #ifndef _SLIMENRF_RECEIVER_BT33_BOARD_H
 #define _SLIMENRF_RECEIVER_BT33_BOARD_H
 
-#define _PINNUM(port, pin)    ((port)*32 + (pin))
-
 /*------------------------------------------------------------------*/
 /* DC/DC -- Board have no inductor. Dont enable DCDC.
  *------------------------------------------------------------------*/
@@ -42,9 +40,8 @@
 /*------------------------------------------------------------------*/
 /* BUTTON
  *------------------------------------------------------------------*/
-#define BUTTONS_NUMBER        2
-#define BUTTON_1              _PINNUM(0, 30) 
-#define BUTTON_2              _PINNUM(0, 18) // unusable: RESET
+#define BUTTON_DFU            PINNUM(0, 30) 
+#define BUTTON_DFU_OTA        PINNUM(0, 18) // unusable: RESET
 #define BUTTON_PULL           NRF_GPIO_PIN_PULLUP
 
 //--------------------------------------------------------------------+
