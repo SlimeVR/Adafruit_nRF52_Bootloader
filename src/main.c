@@ -108,6 +108,7 @@ extern void tusb_hal_nrf_power_event(uint32_t event);
 #define DFU_MAGIC_SERIAL_ONLY_RESET     0x4e
 #define DFU_MAGIC_UF2_RESET             0x57
 #define DFU_MAGIC_SKIP                  0x6d
+#define DFU_SVR_BOOTLOOP                0x6c
 
 #define DFU_DBL_RESET_MAGIC             0x5A1AD5      // SALADS
 #define DFU_DBL_RESET_APP               0x4ee5677e
@@ -173,6 +174,11 @@ int main(void) {
   // Save bootloader version to pre-defined register, retrieved by application
   // TODO move to CF2
   BOOTLOADER_VERSION_REGISTER = (MK_BOOTLOADER_VERSION);
+
+  // slime: bootloop magic was seen, do not boot into app again
+  if (NRF_POWER->GPREGRET == DFU_SVR_BOOTLOOP) {
+    NRF_POWER->GPREGRET = DFU_MAGIC_UF2_RESET;
+  }
 
   board_init();
   bootloader_init();
@@ -260,7 +266,8 @@ static void check_dfu_mode(void) {
 
   // Clear GPREGRET if it is our values
   if (dfu_start || dfu_skip) {
-    NRF_POWER->GPREGRET = 0;
+    // slime: set bootloop magic, if it is not cleared by firmware assume it is bootlooping
+    NRF_POWER->GPREGRET = DFU_SVR_BOOTLOOP;
   }
 
   // skip dfu entirely
