@@ -25,24 +25,21 @@
 #ifndef _FEATHER_NRF52833_H
 #define _FEATHER_NRF52833_H
 
-#define _PINNUM(port, pin)    ((port)*32 + (pin))
-
 #define ENABLE_DCDC_1         1
 
 /*------------------------------------------------------------------*/
 /* LED
  *------------------------------------------------------------------*/
 #define LEDS_NUMBER           3
-#define LED_PRIMARY_PIN       _PINNUM(0, 4) // R
-#define LED_SECONDARY_PIN     _PINNUM(1, 9) // B
+#define LED_PRIMARY_PIN       PINNUM(0, 4) // R
+#define LED_SECONDARY_PIN     PINNUM(1, 9) // B
 #define LED_STATE_ON          1
 
 /*------------------------------------------------------------------*/
 /* BUTTON
  *------------------------------------------------------------------*/
-#define BUTTONS_NUMBER        2
-#define BUTTON_1              _PINNUM(0, 18) // unusable: RESET
-#define BUTTON_2              _PINNUM(0, 11) // SW0
+#define BUTTON_DFU            PINNUM(0, 18) // unusable: RESET
+#define BUTTON_DFU_OTA        PINNUM(0, 11) // SW0
 #define BUTTON_PULL           NRF_GPIO_PIN_PULLUP
 
 //--------------------------------------------------------------------+

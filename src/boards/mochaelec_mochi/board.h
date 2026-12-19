@@ -25,8 +25,6 @@
 #ifndef _MOCHI_BOARD_H
 #define _MOCHI_BOARD_H
 
-#define _PINNUM(port, pin)    ((port)*32 + (pin))
-
 /*------------------------------------------------------------------*/
 /* DC/DC
  *------------------------------------------------------------------*/
@@ -37,17 +35,16 @@
 /* LED
  *------------------------------------------------------------------*/
 #define LEDS_NUMBER           3
-#define LED_PRIMARY_PIN       _PINNUM(0, 20)
-#define LED_SECONDARY_PIN     _PINNUM(0, 9)
-#define LED_TERTIARY_PIN      _PINNUM(0, 17)
+#define LED_PRIMARY_PIN       PINNUM(0, 20)
+#define LED_SECONDARY_PIN     PINNUM(0, 9)
+#define LED_TERTIARY_PIN      PINNUM(0, 17)
 #define LED_STATE_ON          1
 
 /*------------------------------------------------------------------*/
 /* BUTTON
  *------------------------------------------------------------------*/
-#define BUTTONS_NUMBER        2
-#define BUTTON_1              _PINNUM(0, 0)   // Random unused pin
-#define BUTTON_2              _PINNUM(0, 10)  // Random unused pin
+#define BUTTON_DFU            PINNUM(0, 0)   // Random unused pin
+#define BUTTON_DFU_OTA        PINNUM(0, 10)  // Random unused pin
 #define BUTTON_PULL           NRF_GPIO_PIN_PULLUP
 
 //--------------------------------------------------------------------+

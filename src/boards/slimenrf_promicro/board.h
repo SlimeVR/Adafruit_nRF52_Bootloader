@@ -25,8 +25,6 @@
 #ifndef _SLIMENRF_TRK_PROMICRO_H
 #define _SLIMENRF_TRK_PROMICRO_H
 
-#define _PINNUM(port, pin)    ((port)*32 + (pin))
-
 // regulator on promicro boards are less efficient than expected
 // #define UICR_REGOUT0_VALUE UICR_REGOUT0_VOUT_2V1
 #define UICR_REGOUT0_VALUE UICR_REGOUT0_VOUT_3V3
@@ -35,15 +33,15 @@
 /* LED
  *------------------------------------------------------------------*/
 #define LEDS_NUMBER       1
-#define LED_PRIMARY_PIN   _PINNUM(0, 15) // Blue "Red"
+#define LED_PRIMARY_PIN   PINNUM(0, 15) // Blue "Red"
 #define LED_STATE_ON      1
 
 /*------------------------------------------------------------------*/
 /* BUTTON
  *------------------------------------------------------------------*/
 #define BUTTONS_NUMBER    2  // none connected at all
-#define BUTTON_1          _PINNUM(0, 18)  // unusable: RESET
-#define BUTTON_2          _PINNUM(0, 19)  // no connection
+#define BUTTON_DFU        PINNUM(0, 18)  // unusable: RESET
+#define BUTTON_DFU_OTA    PINNUM(0, 19)  // no connection
 #define BUTTON_PULL       NRF_GPIO_PIN_PULLUP
 
 //--------------------------------------------------------------------+

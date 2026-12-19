@@ -25,23 +25,20 @@
 #ifndef _SLIMENRF_RCV_ETEEDONGLE_H
 #define _SLIMENRF_RCV_ETEEDONGLE_H
 
-#define _PINNUM(port, pin)    ((port)*32 + (pin))
-
 /*------------------------------------------------------------------*/
 /* LED
  *------------------------------------------------------------------*/
 #define LEDS_NUMBER        3
-#define LED_PRIMARY_PIN    _PINNUM(1, 15) // Green
-#define LED_SECONDARY_PIN  _PINNUM(1, 9) // Red
-#define LED_TERTIARY_PIN   _PINNUM(0, 7) // Blue
+#define LED_PRIMARY_PIN    PINNUM(1, 15) // Green
+#define LED_SECONDARY_PIN  PINNUM(1, 9) // Red
+#define LED_TERTIARY_PIN   PINNUM(0, 7) // Blue
 #define LED_STATE_ON       0
 
 /*------------------------------------------------------------------*/
 /* BUTTON
  *------------------------------------------------------------------*/
 #define BUTTONS_NUMBER    2
-#define BUTTON_1          _PINNUM(0, 18)
-#define BUTTON_2          _PINNUM(0, 19)  // nc
+#define BUTTON_DFU        PINNUM(0, 18)
 #define BUTTON_PULL       NRF_GPIO_PIN_PULLUP
 
 //--------------------------------------------------------------------+
