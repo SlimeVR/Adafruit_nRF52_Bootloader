@@ -108,6 +108,7 @@ extern void tusb_hal_nrf_power_event(uint32_t event);
 #define DFU_MAGIC_SERIAL_ONLY_RESET     0x4e
 #define DFU_MAGIC_UF2_RESET             0x57
 #define DFU_MAGIC_SKIP                  0x6d
+#define DFU_SVR_BOOTLOOP                0x6c
 
 #define DFU_DBL_RESET_MAGIC             0x5A1AD5      // SALADS
 #define DFU_DBL_RESET_APP               0x4ee5677e
@@ -174,9 +175,14 @@ int main(void) {
   // TODO move to CF2
   BOOTLOADER_VERSION_REGISTER = (MK_BOOTLOADER_VERSION);
 
+  // slime: bootloop magic was seen, do not boot into app again
+  if (NRF_POWER->GPREGRET == DFU_SVR_BOOTLOOP) {
+    NRF_POWER->GPREGRET = DFU_MAGIC_UF2_RESET;
+  }
+
   // slime: go to app immediately
   if (NRF_POWER->GPREGRET == DFU_MAGIC_SKIP) {
-    NRF_POWER->GPREGRET = 0;
+    NRF_POWER->GPREGRET = DFU_SVR_BOOTLOOP;
     bootloader_app_start();
   }
 
