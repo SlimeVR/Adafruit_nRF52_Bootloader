@@ -164,7 +164,7 @@ char const* string_desc_arr [] =
   BLEDIS_MANUFACTURER,           // 1: Manufacturer
   BLEDIS_MODEL,                  // 2: Product
   desc_str_serial,               // 3: Serials, should use chip ID
-  "nRF Serial",                  // 4: CDC Interface
+  UF2_BOARD_ID " " UF2_VERSION,  // 4: CDC Interface
 #if CFG_TUD_MSC
   "nRF UF2",                     // 5: MSC Interface
 #endif
